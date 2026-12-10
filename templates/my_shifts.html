@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My Shifts{% endblock %}
+
+{% block content %}
+
+<h1>My Shifts</h1>
+
+<p>Shifts from approved schedules only.</p>
+
+<section class="card">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Schedule</th>
+                <th>Type</th>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for shift in shifts %}
+            <tr>
+                <td data-label="Schedule"><a href="{{ url_for('ta_schedule', schedule_id=shift[0]) }}">{{ shift[1] }}</a></td>
+                <td data-label="Type">{{ shift[6] }}</td>
+                <td data-label="Day">{{ shift[2] }}</td>
+                <td data-label="Time">{{ shift[3]|clock }} - {{ shift[4]|clock }}</td>
+                <td data-label="Location">{{ shift[5] or '' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">You haven't been assigned any shifts yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}
